@@ -1,0 +1,26 @@
+import { listDecks } from "@/lib/decks";
+
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const decks = await listDecks();
+
+  return (
+    <main className="mx-auto max-w-2xl p-8">
+      <h1 className="mb-6 text-3xl font-bold">StudySprint</h1>
+      {decks.length === 0 ? (
+        <p className="rounded border border-dashed border-gray-300 p-6 text-center text-gray-500">
+          No decks yet.
+        </p>
+      ) : (
+        <ul className="space-y-2">
+          {decks.map((deck) => (
+            <li key={deck.id} className="rounded border border-gray-200 bg-white p-4">
+              {deck.name}
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+  );
+}
