@@ -8,20 +8,19 @@ export default async function Home() {
   const decks = await listDecks();
 
   return (
-    <main className="mx-auto max-w-2xl p-8">
-      <h1 className="mb-6 text-3xl font-bold">StudySprint</h1>
+    <main className="mx-auto w-full max-w-xl px-5 py-10 sm:py-16">
+      <h1 className="font-serif text-4xl font-semibold tracking-tight">StudySprint</h1>
+      <p className="mt-2 mb-8 text-muted">Cards you miss come back sooner.</p>
       <CreateDeckForm />
       {decks.length === 0 ? (
-        <p className="rounded border border-dashed border-gray-300 p-6 text-center text-gray-500">
-          No decks yet.
-        </p>
+        <p className="empty">No decks yet. Name your first deck above.</p>
       ) : (
-        <ul className="space-y-2">
+        <ul className="space-y-2.5">
           {decks.map((deck) => (
             <li key={deck.id}>
               <Link
                 href={`/decks/${deck.id}`}
-                className="block rounded border border-gray-200 bg-white p-4 hover:border-gray-400"
+                className="row font-medium transition-colors hover:border-accent"
               >
                 {deck.name}
               </Link>

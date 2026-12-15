@@ -1,14 +1,11 @@
-﻿"use client";
+"use client";
 
 export default function Error({ reset }: { error: Error; reset: () => void }) {
   return (
-    <main className="mx-auto max-w-2xl p-8 text-center">
-      <h1 className="mb-4 text-2xl font-bold">Something went wrong</h1>
-      <p className="mb-6 text-gray-500">We couldn&apos;t load your decks.</p>
-      <button
-        onClick={reset}
-        className="rounded bg-gray-900 px-4 py-2 text-white hover:bg-gray-700"
-      >
+    <main className="mx-auto w-full max-w-xl px-5 py-16 text-center">
+      <h1 className="font-serif text-3xl font-semibold">Something went wrong</h1>
+      <p className="mt-3 mb-8 text-muted">We couldn&apos;t load this page. Check your connection and try again.</p>
+      <button onClick={reset} className="btn-primary">
         Try again
       </button>
     </main>

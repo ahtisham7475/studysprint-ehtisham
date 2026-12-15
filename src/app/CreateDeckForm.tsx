@@ -9,8 +9,8 @@ export default function CreateDeckForm() {
   const [state, formAction, pending] = useActionState(createDeckAction, initialState);
 
   return (
-    <form action={formAction} className="mb-6">
-      <div className="flex gap-2">
+    <form action={formAction} className="mb-8">
+      <div className="flex flex-col gap-2.5 sm:flex-row">
         <input
           key={state.attempt}
           name="name"
@@ -18,18 +18,14 @@ export default function CreateDeckForm() {
           placeholder="New deck name"
           aria-label="Deck name"
           aria-invalid={state.error ? true : undefined}
-          className="flex-1 rounded border border-gray-300 bg-white px-3 py-2"
+          className="field flex-1"
         />
-        <button
-          type="submit"
-          disabled={pending}
-          className="rounded bg-gray-900 px-4 py-2 text-white hover:bg-gray-700 disabled:opacity-50"
-        >
+        <button type="submit" disabled={pending} className="btn-primary">
           Create
         </button>
       </div>
       {state.error && (
-        <p role="alert" className="mt-2 text-sm text-red-600">
+        <p role="alert" className="error-text">
           {state.error}
         </p>
       )}

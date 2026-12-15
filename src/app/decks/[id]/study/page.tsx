@@ -15,15 +15,15 @@ export default async function StudyPage({ params }: { params: Promise<{ id: stri
   const cards = orderCards(await listCards(id));
 
   return (
-    <main className="mx-auto max-w-2xl p-8">
-      <Link href={`/decks/${deck.id}`} className="text-sm text-gray-600 underline">
+    <main className="mx-auto w-full max-w-xl px-5 py-8 sm:py-14">
+      <Link href={`/decks/${deck.id}`} className="back-link">
         &larr; Back to {deck.name}
       </Link>
-      <h1 className="mt-4 mb-6 text-3xl font-bold">Study: {deck.name}</h1>
+      <h1 className="mt-5 mb-6 break-words font-serif text-2xl font-semibold tracking-tight">
+        Study: {deck.name}
+      </h1>
       {cards.length === 0 ? (
-        <p className="rounded border border-dashed border-gray-300 p-6 text-center text-gray-500">
-          This deck has no cards to study. Add some cards first.
-        </p>
+        <p className="empty">This deck has no cards to study. Add some cards first.</p>
       ) : (
         <StudySession deckId={deck.id} cards={cards} />
       )}

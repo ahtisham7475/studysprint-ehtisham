@@ -5,6 +5,9 @@ import { useState, useTransition } from "react";
 import type { StudyCard } from "@/lib/core/leitner";
 import { answerCardAction } from "./actions";
 
+const face =
+  "flip-face flex min-h-64 items-center justify-center rounded-3xl border border-line px-6 py-10 text-center font-serif text-2xl leading-relaxed break-words shadow-[0_1px_0_rgba(35,32,28,0.04),0_18px_40px_-20px_rgba(35,32,28,0.28)] sm:min-h-80 sm:px-10 sm:text-3xl";
+
 export default function StudySession({ deckId, cards }: { deckId: string; cards: StudyCard[] }) {
   // The queue is captured once and never re-read from props, so the order is fixed
   // for the whole session and each card is shown exactly once.
@@ -16,12 +19,9 @@ export default function StudySession({ deckId, cards }: { deckId: string; cards:
 
   if (index >= queue.length) {
     return (
-      <div className="rounded border border-gray-200 bg-white p-8 text-center">
-        <p className="mb-4 text-2xl font-semibold">Session complete</p>
-        <Link
-          href={`/decks/${deckId}`}
-          className="inline-block rounded bg-gray-900 px-4 py-2 text-white hover:bg-gray-700"
-        >
+      <div className="rounded-3xl border border-line bg-surface px-6 py-12 text-center">
+        <p className="mb-6 font-serif text-3xl font-semibold">Session complete</p>
+        <Link href={`/decks/${deckId}`} className="btn-primary">
           Back to deck
         </Link>
       </div>
@@ -45,24 +45,37 @@ export default function StudySession({ deckId, cards }: { deckId: string; cards:
 
   return (
     <div>
-      <p className="mb-2 text-sm text-gray-500">
-        Card {index + 1} of {queue.length}
-      </p>
-      <div className="mb-4 rounded border border-gray-200 bg-white p-8 text-center">
-        <p className="text-xl">{card.front}</p>
-        {revealed && <p className="mt-6 border-t border-gray-200 pt-6 text-xl text-gray-700">{card.back}</p>}
+      <div className="mb-3 flex items-center gap-3">
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
+          <div
+            className="h-full rounded-full bg-accent transition-[width] duration-500"
+            style={{ width: `${(index / queue.length) * 100}%` }}
+          />
+        </div>
+        <p className="shrink-0 text-sm text-muted">
+          Card {index + 1} of {queue.length}
+        </p>
       </div>
+
+      <div className="flip mb-5">
+        <div className="flip-inner" data-flipped={revealed}>
+          <div className={`${face} bg-surface`} aria-hidden={revealed}>
+            {card.front}
+          </div>
+          <div className={`${face} flip-back bg-accent/10`} aria-hidden={!revealed}>
+            {card.back}
+          </div>
+        </div>
+      </div>
+
       {error && (
-        <p role="alert" className="mb-3 text-sm text-red-600">
+        <p role="alert" className="error-text mb-3">
           {error}
         </p>
       )}
+
       {!revealed ? (
-        <button
-          type="button"
-          onClick={() => setRevealed(true)}
-          className="w-full rounded bg-gray-900 px-4 py-3 text-white hover:bg-gray-700"
-        >
+        <button type="button" onClick={() => setRevealed(true)} className="btn-primary min-h-14 w-full text-lg">
           Show answer
         </button>
       ) : (
@@ -70,18 +83,18 @@ export default function StudySession({ deckId, cards }: { deckId: string; cards:
           <button
             type="button"
             disabled={pending}
-            onClick={() => answer(true)}
-            className="flex-1 rounded bg-green-700 px-4 py-3 text-white hover:bg-green-600 disabled:opacity-50"
+            onClick={() => answer(false)}
+            className="btn-quiet min-h-14 flex-1 text-lg"
           >
-            Got it
+            Missed it
           </button>
           <button
             type="button"
             disabled={pending}
-            onClick={() => answer(false)}
-            className="flex-1 rounded bg-red-700 px-4 py-3 text-white hover:bg-red-600 disabled:opacity-50"
+            onClick={() => answer(true)}
+            className="btn-primary min-h-14 flex-1 text-lg"
           >
-            Missed it
+            Got it
           </button>
         </div>
       )}
