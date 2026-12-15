@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { listDecks } from "@/lib/decks";
 import CreateDeckForm from "./CreateDeckForm";
 
@@ -17,8 +18,13 @@ export default async function Home() {
       ) : (
         <ul className="space-y-2">
           {decks.map((deck) => (
-            <li key={deck.id} className="rounded border border-gray-200 bg-white p-4">
-              {deck.name}
+            <li key={deck.id}>
+              <Link
+                href={`/decks/${deck.id}`}
+                className="block rounded border border-gray-200 bg-white p-4 hover:border-gray-400"
+              >
+                {deck.name}
+              </Link>
             </li>
           ))}
         </ul>
