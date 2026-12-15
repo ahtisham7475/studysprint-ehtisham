@@ -1,4 +1,5 @@
 import { listDecks } from "@/lib/decks";
+import CreateDeckForm from "./CreateDeckForm";
 
 export const dynamic = "force-dynamic";
 
@@ -8,6 +9,7 @@ export default async function Home() {
   return (
     <main className="mx-auto max-w-2xl p-8">
       <h1 className="mb-6 text-3xl font-bold">StudySprint</h1>
+      <CreateDeckForm />
       {decks.length === 0 ? (
         <p className="rounded border border-dashed border-gray-300 p-6 text-center text-gray-500">
           No decks yet.
