@@ -1,5 +1,6 @@
 import { getSupabase } from "./supabase";
 import { isUuid } from "./core/validate";
+import { nextBox } from "./core/leitner";
 
 export type Deck = { id: string; name: string; created_at: string | null };
 
@@ -45,4 +46,22 @@ export async function listCards(deckId: string): Promise<Card[]> {
 export async function createCard(deckId: string, front: string, back: string): Promise<void> {
   const { error } = await getSupabase().from("cards").insert({ deck_id: deckId, front, back });
   if (error) throw new Error(`Failed to create card: ${error.message}`);
+}
+
+// The box change is decided here, on the server, from the card's stored box.
+// The browser only says whether the answer was right; it never sends a box number.
+export async function applyAnswer(cardId: string, correct: boolean): Promise<{ deckId: string; box: number }> {
+  const db = getSupabase();
+  const { data: card, error: readError } = await db
+    .from("cards")
+    .select("deck_id, box")
+    .eq("id", cardId)
+    .maybeSingle();
+  if (readError) throw new Error(`Failed to load card: ${readError.message}`);
+  if (!card) throw new Error("Card not found");
+
+  const box = nextBox(card.box, correct);
+  const { error: writeError } = await db.from("cards").update({ box }).eq("id", cardId);
+  if (writeError) throw new Error(`Failed to save answer: ${writeError.message}`);
+  return { deckId: card.deck_id, box };
 }
